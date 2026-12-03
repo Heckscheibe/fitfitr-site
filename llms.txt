@@ -24,7 +24,7 @@ Files are edited on the device. Analytics and crash reports in the app are off u
 In German:
 
 - [Ausreißer entfernen](https://fitfitr.app/de/anleitungen/ausreisser-entfernen/)
-- [Pause herausschneiden](https://fitfitr.app/de/anleitungen/pause-herausschneiden/)
+- [Pause entfernen](https://fitfitr.app/de/anleitungen/pause-entfernen/)
 - [Datei eines Freundes übernehmen](https://fitfitr.app/de/anleitungen/datei-kombinieren/)
 - [Sportart und Gerät korrigieren](https://fitfitr.app/de/anleitungen/sportart-und-geraet-aendern/)
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <title>Ausreißer bei Herzfrequenz oder Leistung aus einer .fit-Datei entfernen: FitFitr</title>
-<meta name="description" content="Schritt für Schritt: Sensorausreißer im Diagramm finden und entfernen oder durch einen Wert deiner Wahl ersetzen. Durchschnitt und Maximum passen sich an.">
+<meta name="description" content="Schritt für Schritt: Ausreißer im Diagramm finden und entfernen oder durch einen eigenen Wert ersetzen. Durchschnitt und Maximum werden neu berechnet.">
 <link rel="canonical" href="https://fitfitr.app/de/anleitungen/ausreisser-entfernen/">
 <link rel="alternate" hreflang="en" href="https://fitfitr.app/en/guides/remove-spikes/">
 <link rel="alternate" hreflang="de" href="https://fitfitr.app/de/anleitungen/ausreisser-entfernen/">
@@ -13,7 +13,7 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="FitFitr">
 <meta property="og:title" content="Ausreißer bei Herzfrequenz oder Leistung aus einer .fit-Datei entfernen: FitFitr">
-<meta property="og:description" content="Schritt für Schritt: Sensorausreißer im Diagramm finden und entfernen oder durch einen Wert deiner Wahl ersetzen. Durchschnitt und Maximum passen sich an.">
+<meta property="og:description" content="Schritt für Schritt: Ausreißer im Diagramm finden und entfernen oder durch einen eigenen Wert ersetzen. Durchschnitt und Maximum werden neu berechnet.">
 <meta property="og:url" content="https://fitfitr.app/de/anleitungen/ausreisser-entfernen/">
 <meta property="og:image" content="https://fitfitr.app/assets/icon.png">
 <meta property="og:image:alt" content="App-Symbol von FitFitr">
@@ -41,31 +41,31 @@
 <article class="guide">
 <div class="page-head">
 <h1>Ausreißer bei Herzfrequenz oder Leistung aus einer <span class="nb"><code class="ext">.fit</code>-Datei</span> entfernen</h1>
-<p class="lead lead-large">Ein Brustgurt, ein Trittfrequenzsensor oder ein Powermeter hat etwas gemeldet, das nicht stimmen kann. Finde diese Werte im Diagramm und entferne oder ersetze sie.</p>
+<p class="lead lead-large">Brustgurt, Trittfrequenzsensor oder Powermeter haben Werte geliefert, die nicht stimmen können. Finde sie im Diagramm und entferne oder ersetze sie.</p>
 </div>
 <section>
 <h2>Das Problem</h2>
-<p>Der Brustgurt mit schwacher Batterie meldet ein paar Sekunden lang 230 Schläge pro Minute. Der Trittfrequenzmagnet ist verrutscht. Das Powermeter zeigt sechs Sekunden lang 2000 Watt. Ein einziger falscher Wert hebt dein Maximum und zieht den Durchschnitt mit, in jeder Runde und für die ganze Einheit.</p>
+<p>Die Batterie im Brustgurt ist schwach, und plötzlich stehen ein paar Sekunden lang 230 Schläge pro Minute in der Datei. Der Trittfrequenzmagnet ist verrutscht, oder das Powermeter zeigt sechs Sekunden lang 2000 Watt. Schon ein einziger falscher Wert verfälscht Maximum und Durchschnitt, für jede Runde und die ganze Einheit.</p>
 </section>
 <section>
 <h2>Die Schritte</h2>
 <ol>
-<li>Öffne die Datei. Importiere sie aus der Dateien-App, per AirDrop oder über das Teilen-Menü der App, in der sie liegt.</li>
+<li>Öffne die Datei aus der Dateien-App, per AirDrop oder über das Teilen-Menü der App, in der sie liegt.</li>
 <li>Wähle „Ausreißer entfernen“.</li>
 <li>Wähle die Messgröße, die du bearbeiten willst: Herzfrequenz, Leistung, Geschwindigkeit oder Trittfrequenz.</li>
-<li>Stelle den Schwellenwert ein, oder tippe auf das Diagramm, um ihn direkt zu setzen. Die Vorschau darunter passt sich sofort an.</li>
-<li>Entscheide, was mit den Ausreißern passiert: entfernen oder durch einen Wert deiner Wahl ersetzen.</li>
-<li>Tippe auf „Anwenden“. Du siehst live, was sich ändert. Die Änderung kannst du rückgängig machen. Die Datei ändert sich erst, wenn du speicherst.</li>
+<li>Stelle den Schwellenwert ein oder tippe ins Diagramm, um ihn direkt festzulegen. Die Vorschau darunter aktualisiert sich sofort.</li>
+<li>Entscheide, was mit den Ausreißern passiert: entfernen oder durch einen eigenen Wert ersetzen.</li>
+<li>Tippe auf „Anwenden“. Diagramm und Werte zeigen das Ergebnis sofort. Die Änderung kannst du rückgängig machen. Die Datei ändert sich erst, wenn du speicherst.</li>
 </ol>
 <p class="tip">Wähle zuerst die Messgröße. Jede hat ihren eigenen Schwellenwert.</p>
 </section>
 <section>
 <h2>Das Ergebnis</h2>
-<p>Die Ausreißer sind weg. Durchschnitt und Maximum passen sich an, in jeder Runde und für die ganze Einheit. Alles andere in der Datei bleibt, wie es war.</p>
+<p>Die Ausreißer sind weg, und Durchschnitt und Maximum sind für jede Runde und die ganze Einheit neu berechnet. Alles andere in der Datei bleibt, wie es war.</p>
 </section>
 <section>
 <h2>Teilen</h2>
-<p>Speichere sie als neue Datei in Dateien oder ersetze das Original, teile sie über das Teilen-Menü oder lade sie zu Strava hoch. Ist die Aktivität schon auf Strava, lehnt Strava die neue Datei als Duplikat ab: Lösche dort zuerst das Original und lade sie dann hoch.</p>
+<p>Speichere sie als Kopie in der Dateien-App oder ersetze das Original, teile sie über das Teilen-Menü oder lade sie zu Strava hoch. Liegt die Aktivität schon auf Strava, lehnt Strava die neue Datei als Duplikat ab. Lösche dann zuerst die alte Aktivität auf Strava und lade die Datei danach hoch.</p>
 </section>
 <div class="guide-cta">
 <p class="pill">Bald im App Store</p>
@@ -75,7 +75,7 @@
 <h2>Weitere Anleitungen</h2>
 <ul class="guide-related">
 <li><a href="/de/anleitungen/pause-entfernen/">Pause entfernen</a></li>
-<li><a href="/de/anleitungen/datei-kombinieren/">Datei eines Freundes übernehmen</a></li>
+<li><a href="/de/anleitungen/datei-kombinieren/">Daten eines Freundes übernehmen</a></li>
 <li><a href="/de/anleitungen/sportart-und-geraet-aendern/">Sportart und Gerät korrigieren</a></li>
 </ul>
 </section>

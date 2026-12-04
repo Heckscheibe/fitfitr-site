@@ -95,9 +95,10 @@ The responsible party (Nicolas Hiller and his postal address) and the policy dat
 filled in. When the policy text changes, run `python3 scripts/set_policy_date.py` as the last step
 before merging to `main`. The site has no build step, so the date cannot follow a deploy by itself.
 
-- The landing page shows a plain "Coming soon to the App Store" label where Apple's official badge
-  and the store URL go once the app is listed (see the `TODO` comment in `en/index.html` and
-  `de/index.html`).
+- Every store block (landing page hero and closing section, each guide) shows Apple's official
+  badge from `assets/badges/` and links to `https://apps.apple.com/app/id6795137667` with its own
+  `ct=` campaign token: `website-<en|de>-hero`, `website-<en|de>-final`, or `website-<en|de>-<guide slug>`.
+  Use the badges Apple supplies at tools.applemarketingtools.com, unaltered.
 
 ## What #812 changes
 

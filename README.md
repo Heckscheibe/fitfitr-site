@@ -84,7 +84,8 @@ and for the guides in #812.
 - **FitFitr is an editor, not an automatic repair tool.** The reader decides what to remove, replace or
   cut. Do not write that the app "fixes" or "repairs" a file, and do not promise anything happens by itself.
 - **The output verb is "share".** Not "send on" or "forward". Say where a file can go: Files, the share
-  sheet, Strava.
+  sheet. The Strava upload is hidden in the app until Strava approves it (FitFitr #745), so the
+  site does not offer it; the privacy policy still describes it.
 - **Short sentences, one idea each.** The headline is two short sentences, for example "Edit your .fit
   files. Share them anywhere." / "Bearbeite deine .fit-Dateien. Teile sie, wo du willst."
 - **It is not a training log.** Never describe it as tracking, recording or syncing.
@@ -95,9 +96,12 @@ The responsible party (Nicolas Hiller and his postal address) and the policy dat
 filled in. When the policy text changes, run `python3 scripts/set_policy_date.py` as the last step
 before merging to `main`. The site has no build step, so the date cannot follow a deploy by itself.
 
-- The landing page shows a plain "Coming soon to the App Store" label where Apple's official badge
-  and the store URL go once the app is listed (see the `TODO` comment in `en/index.html` and
-  `de/index.html`).
+- Every store block (landing page hero and closing section, each guide) shows Apple's official
+  badge from `assets/badges/` and links to `https://apps.apple.com/app/apple-store/id6795137667?pt=126762564&ct=…&mt=8`
+  (Apple's campaign link) with its own `ct=` campaign token: `website-<en|de>-hero`, `website-<en|de>-final`, or `website-<en|de>-<guide slug>`.
+  Use the black badges Apple supplies, unaltered: toolbox.marketingtools.apple.com
+  (`/api/badges/download-on-the-app-store/black/<en-us|de-de>`), linked from Apple's App Store
+  marketing guidelines.
 
 ## What #812 changes
 

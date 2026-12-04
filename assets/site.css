@@ -352,16 +352,15 @@ h3 {
   gap: 12px;
 }
 
-.pill {
+.store-badge {
   display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 999px;
-  border: 1px solid var(--line2);
-  background: var(--card);
-  color: var(--ink);
-  font-weight: 600;
+  border-radius: 8px;
+}
+
+.store-badge img {
+  display: block;
+  height: 48px;
+  width: auto;
 }
 
 .store-note {

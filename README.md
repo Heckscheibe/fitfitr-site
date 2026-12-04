@@ -97,8 +97,8 @@ filled in. When the policy text changes, run `python3 scripts/set_policy_date.py
 before merging to `main`. The site has no build step, so the date cannot follow a deploy by itself.
 
 - Every store block (landing page hero and closing section, each guide) shows Apple's official
-  badge from `assets/badges/` and links to `https://apps.apple.com/app/id6795137667` with its own
-  `ct=` campaign token: `website-<en|de>-hero`, `website-<en|de>-final`, or `website-<en|de>-<guide slug>`.
+  badge from `assets/badges/` and links to `https://apps.apple.com/app/apple-store/id6795137667?pt=126762564&ct=…&mt=8`
+  (Apple's campaign link) with its own `ct=` campaign token: `website-<en|de>-hero`, `website-<en|de>-final`, or `website-<en|de>-<guide slug>`.
   Use the badges Apple supplies at tools.applemarketingtools.com, unaltered.
 
 ## What #812 changes

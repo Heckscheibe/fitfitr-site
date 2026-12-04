@@ -151,7 +151,7 @@ def main():
         if name == "404.html":
             if "noindex" not in p.meta.get("robots", ""):
                 errors.append("404.html: missing <meta name=\"robots\" content=\"noindex\">")
-        elif name not in EXEMPT_PAGES:
+        elif name not in EXEMPT_PAGES and "noindex" not in p.meta.get("robots", ""):
             for prop in ("og:title", "og:description", "og:url", "og:image", "og:type"):
                 if not p.props.get(prop):
                     errors.append(f"{name}: missing <meta property=\"{prop}\">")

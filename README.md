@@ -84,7 +84,8 @@ and for the guides in #812.
 - **FitFitr is an editor, not an automatic repair tool.** The reader decides what to remove, replace or
   cut. Do not write that the app "fixes" or "repairs" a file, and do not promise anything happens by itself.
 - **The output verb is "share".** Not "send on" or "forward". Say where a file can go: Files, the share
-  sheet, Strava.
+  sheet. The Strava upload is hidden in the app until Strava approves it (FitFitr #745), so the
+  site does not offer it; the privacy policy still describes it.
 - **Short sentences, one idea each.** The headline is two short sentences, for example "Edit your .fit
   files. Share them anywhere." / "Bearbeite deine .fit-Dateien. Teile sie, wo du willst."
 - **It is not a training log.** Never describe it as tracking, recording or syncing.

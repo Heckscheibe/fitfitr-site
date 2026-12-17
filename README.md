@@ -4,9 +4,6 @@ The public website for [FitFitr](https://fitfitr.app), an iOS app for editing `.
 It is a small static site served by GitHub Pages from `main`, folder `/`, at `https://fitfitr.app`.
 English and German, plain HTML and one CSS file, no build step, no frameworks. No cookies, no analytics and no requests to any other host.
 
-This issue (#318 in the app repository) ships the privacy policy, the support page and a minimal landing
-page. The full landing page and the how-to guides follow in #812.
-
 ## URL map
 
 | Page | English | Deutsch |
@@ -17,7 +14,7 @@ page. The full landing page and the how-to guides follow in #812.
 | Support | `/en/support/` | `/de/support/` |
 | Legal notice | `/en/legal-notice/` | `/de/impressum/` |
 | Not found | `/404.html` | (bilingual) |
-| Guides, reserved for #812 | `/en/guides/` | `/de/anleitungen/` |
+| Guides | `/en/guides/` | `/de/anleitungen/` |
 
 `/` forwards each visitor to `/de/` or `/en/` with `assets/lang-redirect.js`, which reads
 `navigator.languages` once and sends the first German or English entry (English when none matches,
@@ -34,6 +31,9 @@ root (`python3 -m http.server` from the repository root does that).
 index.html, 404.html        language redirect with chooser fallback, bilingual not-found page
 en/, de/                    one folder per language
 assets/site.css             all styling, light and dark token sets as CSS custom properties
+assets/demos.js             reversible landing page edits using only sample data
+assets/motion.js            one-time entrance animations, respecting reduced motion
+assets/guides/              localized WebP screenshots of the app
 assets/theme.js             light/dark switch, loaded synchronously in <head>
 robots.txt, sitemap.xml, llms.txt   crawler rules, the page list with hreflang, and a plain summary for AI assistants
 assets/lang-redirect.js     language redirect of the start page, loaded only by index.html
@@ -77,7 +77,7 @@ exits 1 when a page is out of date.
 ## Voice
 
 The page talks about **editing and sharing**, in active, direct sentences. Use this for every new page
-and for the guides in #812.
+and guide.
 
 - **Lead with what the reader does.** Imperative verbs: edit, remove, cut, merge, share. German uses the
   informal imperative ("Bearbeite", "Teile").
@@ -90,7 +90,7 @@ and for the guides in #812.
   files. Share them anywhere." / "Bearbeite deine .fit-Dateien. Teile sie, wo du willst."
 - **It is not a training log.** Never describe it as tracking, recording or syncing.
 
-## Open placeholders
+## Policy and store links
 
 The responsible party (Nicolas Hiller and his postal address) and the policy date are
 filled in. When the policy text changes, run `python3 scripts/set_policy_date.py` as the last step
@@ -103,8 +103,19 @@ before merging to `main`. The site has no build step, so the date cannot follow 
   (`/api/badges/download-on-the-app-store/black/<en-us|de-de>`), linked from Apple's App Store
   marketing guidelines.
 
-## What #812 changes
+## Checking the interactive examples
 
-#812 adds guides under `/en/guides/` and `/de/anleitungen/` and replaces the two landing pages
-(`/en/`, `/de/`) at the same URLs. It never edits the privacy policy or the support page, and the
-header and footer stay identical on every page.
+Serve the site from the repository root and check both languages. The heart rate
+example contains three suspect readings of 196, 231 and 214 bpm. Only values
+strictly above the slider threshold are removed. At 185 bpm, removing the spikes
+changes the peak from 231 to 160 bpm. At 214 bpm only 231 is removed. At 231 bpm
+there is nothing to remove. Undo restores the original readings.
+
+The merge example fills a 14-minute gap and the cut example removes 18 minutes
+from a 75-minute ride. Both can be undone. With reduced motion all edits take
+effect immediately. Without JavaScript the charts and guide links remain visible
+and the controls are hidden.
+
+The guide images use the localized FitFitr store captures for spikes, cut and
+merge, plus sport selection captures from the app. When refreshing them, use
+sample activities and check the framing in both languages.

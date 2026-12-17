@@ -20,14 +20,14 @@
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.4) {
           entry.target.classList.add('in');
           io.unobserve(entry.target);
         }
       });
     }, { threshold: 0.4 });
 
-    document.querySelectorAll('.anim, .lp-steps').forEach(function (el) {
+    document.querySelectorAll('.anim, .lp-steps, .privacy-icon').forEach(function (el) {
       io.observe(el);
     });
 

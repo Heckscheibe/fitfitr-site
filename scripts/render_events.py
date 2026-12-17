@@ -22,7 +22,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "en" / "privacy" / "index.html", ROOT / "de" / "datenschutz" / "index.html"]
 SECTION = "## Every event the app can send"
 START, END = "<!-- events:start -->", "<!-- events:end -->"
-EXPECTED_EVENTS = 32
+EXPECTED_EVENTS = 33
 
 
 def section_lines(text):

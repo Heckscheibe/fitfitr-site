@@ -38,14 +38,14 @@
 <main id="main" class="page">
 <div class="page-head">
 <h1>Privacy policy</h1>
-<p class="lead">Applies to the FitFitr app for iPhone and iPad and to this website. Last updated 21 December 2026.</p>
+<p class="lead">Applies to the FitFitr app for iPhone and iPad and to this website. Last updated 22 December 2026.</p>
 </div>
 
 <div class="card">
 <h2>The short version</h2>
 <ul>
 <li>Your <code class="ext">.fit</code> files are opened and edited on your device. FitFitr has no account and no server of its own.</li>
-<li>Your file leaves your device only when you share it or upload it to Strava. When you open a file with GPS, FitFitr sends one rounded coordinate to Apple to name the town, and the route map loads from Apple Maps.</li>
+<li>Your file leaves your device only when you share it or upload it to Strava. When you open a file with GPS, FitFitr sends one rounded coordinate to Apple to name the town, unless you switch that off, and the route map loads from Apple Maps.</li>
 <li>Analytics and crash reports are off until you switch them on. They never contain your GPS track, your sensor readings, file names or activity times.</li>
 <li>You can switch them off again at any time.</li>
 </ul>
@@ -80,14 +80,16 @@
 <section id="device">
 <h2>What stays on your device</h2>
 <p>FitFitr reads a <code class="ext">.fit</code> file, shows you the edit, and writes the result where you tell it to. All of that happens on your iPhone or iPad. There is no account to create and no server of FitFitr's own that your file could be sent to.</p>
-<p>Your file goes only where you send it. Three other things can leave your device, all described below: analytics and crash reports, if you agree, one rounded coordinate for the place name, and map requests for the route map.</p>
+<p>Your file goes only where you send it. Three other things can leave your device, all described below: analytics and crash reports, if you agree, one rounded coordinate for the place name, which you can switch off, and map requests for the route map.</p>
 </section>
 
 <section id="analytics" class="stack-lg">
 <h2>Analytics and crash reports</h2>
-<p>Both are off on a fresh install and stay off until you turn them on. There is no consent wall when you first open the app, and the analytics and crash-reporting software does not start until you agree.</p>
+<p>Both are off on a fresh install and stay off until you turn them on. There is no consent wall when you first open the app, and the analytics and crash-reporting software sends no events and no reports until you agree.</p>
 <p>With your consent, FitFitr sends product events to Google Analytics for Firebase and crash reports to Firebase Crashlytics, both operated by Google. Every value in an event is a name from a fixed list, a yes or no, or a band such as small or large. Exact counts are never sent.</p>
 <p>The data carries no name, but it is not anonymous. Every event carries a random ID that Firebase gives this installation, so events from one installation can be linked to each other. Crash reports carry random installation IDs of their own. None of these IDs contains your name or an advertising identifier. Google Analytics uses the IP address of the connection to work out the country, and does not store the address.</p>
+<p>Crash reports include error reports. An error report is created when opening, saving, exporting or combining a file fails. It names that step and the kind of failure from a fixed list, never the error's message. Everything this policy says about crash reports applies to error reports too.</p>
+<p><strong>About your file.</strong> When opening or saving a file succeeds, the event also says what kind of file it was: sport, manufacturer, whether it has GPS, heart rate, power, speed or cadence data, and how many track points, laps and sessions it holds, each as a band, never as a number. The list of events below calls this the file's shape. Crash and error reports can describe the file you have open, or the last one you had open, in the same way.</p>
 <div class="panel">
 <h3>Never collected</h3>
 <ul>
@@ -101,12 +103,19 @@
 </ul>
 </div>
 <p>Firebase also logs a few events of its own: the first launch, a new session, time in the app, and app or iOS updates. They carry the app and iOS version and the device model, language and country, and nothing from a file.</p>
-<p>A crash report includes the sequence of event names that came just before the crash, so the problem can be reproduced. That sequence contains the same fixed-list values and nothing else.</p>
+<p>A crash report or error report includes the sequence of event names that came just before, so the problem can be reproduced. That sequence contains the same fixed-list values and nothing else.</p>
 <p><strong>Retention:</strong> Google Analytics keeps event data linked to the installation ID for 14 months. After that, only aggregated totals remain in standard reports. Crashlytics keeps crash reports and their IDs for 90 days, then Google starts deleting them.</p>
 <p><strong>Legal basis and transfer.</strong> Analytics and crash reports run only with your consent (Art. 6(1)(a) GDPR and § 25(1) TDDDG). You can withdraw it at any time in the app's Settings. Processing before you withdraw stays lawful. Google Ireland Limited processes the data on our behalf. Google may transfer it to the United States. Google LLC is certified under the EU-US Data Privacy Framework, so this transfer rests on the EU's adequacy decision (Art. 45 GDPR). Standard contractual clauses in Google's data processing terms apply as a fallback (Art. 46 GDPR).</p>
 <details class="events">
 <summary>Every event the app can send, all 33 of them</summary>
-<p class="events-intro">The full list of events, their parameters and the bands they use, as in the app's source. Generated from the same document the app's code is checked against.</p>
+<p class="events-intro">The full list of events, their parameters and the bands they use, as in the app's source. The tables are generated from the same document the app's code is checked against.</p>
+<ul>
+<li><strong>Counts:</strong> <code>zero</code>, <code>tiny</code> (1 to 100), <code>small</code> (101 to 1,000), <code>medium</code> (1,001 to 5,000), <code>large</code> (5,001 to 20,000), <code>huge</code> (20,001 or more).</li>
+<li><strong>Time to open a file:</strong> <code>instant</code> (under 0.1&nbsp;s), <code>fast</code> (under 0.5&nbsp;s), <code>moderate</code> (under 2&nbsp;s), <code>slow</code> (under 10&nbsp;s), <code>very_slow</code> (10&nbsp;s or more).</li>
+<li><strong>Share of a file:</strong> <code>zero</code> (under 1&nbsp;%), <code>tiny</code> (under 5&nbsp;%), <code>small</code> (under 25&nbsp;%), <code>half</code> (under 60&nbsp;%), <code>most</code> (under 99&nbsp;%), <code>entire</code>.</li>
+<li><strong>Size of an adjustment:</strong> <code>negligible</code> (under 1), <code>slight</code> (under 5), <code>moderate</code> (under 20), <code>large</code> (under 50), <code>extreme</code> (50 or more).</li>
+<li><strong>Fields removed:</strong> <code>one</code>, <code>few</code> (2 to 4), <code>most</code> (5 or more), <code>all</code> (every field the app can remove).</li>
+</ul>
 <div class="events-tables">
 <!-- events:start -->
 <h3>Opening a file</h3>
@@ -229,10 +238,10 @@
 
 <section id="places">
 <h2>Place names and the route map</h2>
-<p>To title a ride with the town it started in, FitFitr asks Apple Maps once for the file's first position fix. The coordinate is rounded to about 110 metres and sent to Apple, and nothing else goes with it: not the rest of the track, not the file, not its name. It is not sent to Google or to anyone else.</p>
-<p>This happens automatically, only for a file that has GPS data, while it is open on the detail screen. The town name is kept in memory while the app runs and is never written into your file. Analytics does not receive it.</p>
-<p><strong>The route map.</strong> The route is drawn on your device, on a map that loads from Apple Maps. Apple receives the map area on screen and your IP address, but not the track or the file.</p>
-<p><strong>Legal basis and your choice.</strong> The basis is our interest in giving a file a readable title and showing its route on a map (Art. 6(1)(f) GDPR). The first position fix can be close to your home, so you can object (see <a href="#rights">your rights</a>). The app has no switch for this yet. Until it has one, open files while your device is offline: no request reaches Apple, the title goes without a place and the map may stay empty. Apple Distribution International Limited handles these requests under <a href="https://www.apple.com/legal/privacy/en-ww/">its privacy policy</a>. Apple says transfers out of the EEA are covered by standard contractual clauses.</p>
+<p>To title a ride with the town it started in, FitFitr asks Apple Maps about the file's first position fix. The coordinate is rounded to about 110 metres and sent to Apple. FitFitr adds nothing else to the request: not the rest of the track, not the file, not its name. Apple also receives your IP address. If an edit changes where the file starts, the new first position is sent too. The coordinate is not sent to Google or to anyone else.</p>
+<p>This happens automatically, only for a file that has GPS data, while it is open on the detail screen and <strong>Place names in titles</strong> is on. The bundled demo rides are never looked up. The town name is kept in memory while the app runs, or until you turn the setting off. After a restart or a failed attempt, FitFitr asks again. The name is never written into your file, and analytics does not receive it.</p>
+<p><strong>The route map.</strong> The route is drawn on your device, on a map that loads from Apple Maps. Apple receives the map area on screen and your IP address, but not the track or the file. This includes the demo rides, and the setting does not change it.</p>
+<p><strong>Legal basis and your choice.</strong> The basis is our interest in giving a file a readable title and showing its route on a map (Art. 6(1)(f) GDPR). The first position fix can be close to your home, so you can object (see <a href="#rights">your rights</a>). To stop the lookup, turn off <strong>Place names in titles</strong> in the app's Settings under Privacy. It is on by default. With it off, no coordinate is sent for the title, and titles go without a place. The route map still loads from Apple Maps. To stop that too, open files while your device is offline: no request reaches Apple, and the map may stay empty. Apple Distribution International Limited handles these requests under <a href="https://www.apple.com/legal/privacy/en-ww/">its privacy policy</a>. Apple says transfers out of the EEA are covered by standard contractual clauses.</p>
 </section>
 
 <section id="strava">
@@ -243,8 +252,9 @@
 <li><strong>Who handles it.</strong> Strava, under <a href="https://www.strava.com/legal/privacy">its own privacy policy</a>. In the EEA that is Strava Ireland Limited. Strava and FitFitr are separate controllers of what each of them receives. Strava may also collect data about the app's use of its API and use it for its own business purposes. Strava says it stores data in the United States and uses standard contractual clauses for the transfer.</li>
 <li><strong>Legal basis.</strong> FitFitr sends the file because you asked it to (Art. 6(1)(b) GDPR). A file can hold health data such as heart rate. Tapping Upload to Strava is your explicit choice to send it (Art. 9(2)(a) GDPR).</li>
 <li><strong>Signing in.</strong> On Strava's own page. FitFitr never sees your password and asks for one permission only: to upload activities for you.</li>
+<li><strong>What comes back.</strong> The progress of that upload and, when it succeeds, the number of the new activity, used for the “View on Strava” link. If the activity is already on your account, Strava's answer names it and FitFitr shows that name. Neither is written to disk. Strava's answer to a sign-in also carries a summary of your Strava profile, which FitFitr discards. With your consent, analytics learns only whether an upload succeeded and, if not, what kind of failure it was.</li>
 <li><strong>What stays on your device.</strong> Strava's sign-in token, in the iOS Keychain, on this device only.</li>
-<li><strong>Disconnecting.</strong> Revokes the app's access at Strava and deletes the token. The file you uploaded stays on Strava until you delete it there.</li>
+<li><strong>Disconnecting.</strong> Revokes the app's access at Strava and deletes the token. If Strava cannot be reached, the token is still deleted but the access is not revoked yet, and you can remove FitFitr at strava.com/settings/apps. The file you uploaded stays on Strava until you delete it there.</li>
 </ul>
 </section>
 
@@ -255,7 +265,7 @@
 <li><strong>Product interaction.</strong> The events described above, and the few Firebase logs on its own. Used for analytics.</li>
 <li><strong>Performance data.</strong> How long opening a file took, as a band such as fast or slow. Launch time, hangs and energy use are not collected. Used for analytics.</li>
 <li><strong>Device ID.</strong> The random ID Firebase gives each installation and sends with every event. It is not tied to your name or to an account, and turning analytics off resets it. Used for analytics.</li>
-<li><strong>Crash data.</strong> Crash reports and the event names that came just before. Used to keep the app working.</li>
+<li><strong>Crash data.</strong> Crash and error reports and the event names that came just before. Used to keep the app working.</li>
 <li><strong>Other diagnostic data.</strong> The device and iOS information a crash report carries. Used to keep the app working.</li>
 </ul>
 <p>The label does not list Strava or Apple Maps. Your file goes from your device to your own Strava account, and FitFitr cannot read it. The place lookup and the route map go to Apple, never to FitFitr. Heart rate, power, GPS and athlete data are shown on your device and never collected.</p>
@@ -269,8 +279,8 @@
 <tr role="row"><th scope="col" role="columnheader">Recipient</th><th scope="col" role="columnheader">When</th><th scope="col" role="columnheader">What</th></tr>
 </thead>
 <tbody role="rowgroup">
-<tr role="row"><th scope="row" role="rowheader">Google (Firebase)</th><td role="cell" data-label="When">Only after you agree</td><td role="cell" data-label="What">Fixed-list events, crash reports, random installation IDs</td></tr>
-<tr role="row"><th scope="row" role="rowheader">Apple (Maps)</th><td role="cell" data-label="When">Automatically, when a file with GPS is open</td><td role="cell" data-label="What">One coordinate, rounded to about 110 m, and map requests for the area on screen</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Google (Firebase)</th><td role="cell" data-label="When">Only after you agree</td><td role="cell" data-label="What">Fixed-list events with details of the kind of file, crash and error reports, random installation IDs</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Apple (Maps)</th><td role="cell" data-label="When">Automatically, when a file with GPS is open</td><td role="cell" data-label="What">One coordinate, rounded to about 110 m, while Place names in titles is on, map requests for the area on screen, and your IP address</td></tr>
 <tr role="row"><th scope="row" role="rowheader">Strava</th><td role="cell" data-label="When">Only when you tap upload</td><td role="cell" data-label="What">The <code class="ext">.fit</code> file and the text you entered</td></tr>
 <tr role="row"><th scope="row" role="rowheader">GitHub (hosting)</th><td role="cell" data-label="When">When you open a page of this website</td><td role="cell" data-label="What">IP address and technical browser data</td></tr>
 <tr role="row"><th scope="row" role="rowheader">Apple (iCloud Mail)</th><td role="cell" data-label="When">When you email us</td><td role="cell" data-label="What">Your address, your message and any attachment</td></tr>
@@ -299,8 +309,8 @@
 
 <section id="rights">
 <h2>Your choices and rights</h2>
-<p>You can turn analytics and crash reports off in the app's Settings at any time. That withdraws your consent: it stops collection, deletes whatever was queued on your device but not yet sent, and resets the installation ID. Processing before that stays lawful.</p>
-<p><strong>Your right to object.</strong> Where we rely on our own interest (Art. 6(1)(f) GDPR), you can object at any time for reasons arising from your particular situation (Art. 21 GDPR). This covers the place-name lookup, the route map, the hosting of this website and our handling of your emails. Write to <a href="mailto:privacy@fitfitr.app">privacy@fitfitr.app</a>.</p>
+<p>You can turn analytics and crash reports off in the app's Settings at any time. That withdraws your consent: it stops collection, deletes whatever was queued on your device but not yet sent, and resets the installation ID. Processing before that stays lawful. You can turn off <strong>Place names in titles</strong> there too.</p>
+<p><strong>Your right to object.</strong> Where we rely on our own interest (Art. 6(1)(f) GDPR), you can object at any time for reasons arising from your particular situation (Art. 21 GDPR). This covers the place-name lookup, the route map, the hosting of this website and our handling of your emails. Write to <a href="mailto:privacy@fitfitr.app">privacy@fitfitr.app</a>. To stop the place-name lookup itself, turn off <strong>Place names in titles</strong> in the app's Settings under Privacy. An email cannot do that, because the request goes from your device straight to Apple.</p>
 <p><strong>Your other rights.</strong> Under the GDPR you also have the right to access, rectification, erasure, restriction of processing and data portability. Write to <a href="mailto:privacy@fitfitr.app">privacy@fitfitr.app</a>. FitFitr has no account, and analytics events carry only a random ID, so we usually cannot find data by who you are.</p>
 <p><strong>Deleting your data.</strong> Deleting the app removes the files it keeps on your device. Disconnect Strava first, so that the sign-in token goes too. Turning analytics off resets the ID, so later events cannot be linked to earlier ones, and Google deletes the earlier data after the periods above. Delete an uploaded activity on Strava. To have your emails deleted, write to <a href="mailto:privacy@fitfitr.app">privacy@fitfitr.app</a>.</p>
 <p><strong>Complaints.</strong> You can complain to a data protection authority, in particular where you live or work. The authority for FitFitr is the State Commissioner for Data Protection and Freedom of Information of Baden-Württemberg (LfDI BW).</p>

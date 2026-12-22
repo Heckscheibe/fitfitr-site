@@ -6,13 +6,21 @@ single source. This script converts those tables (with their group headings) to
 HTML and writes them between the `<!-- events:start -->` and `<!-- events:end -->`
 markers of both privacy pages. Standard library only, deterministic output.
 
+Only the tables are generated. The rest of both pages is written by hand, so the
+script also keeps a fingerprint of everything else in PRIVACY.md, in
+scripts/privacy_source.sha256. When that text changes, compare both pages with it
+and record the new fingerprint with --reviewed.
+
 Usage:
     python3 scripts/render_events.py --source /path/to/PRIVACY.md
     python3 scripts/render_events.py --source /path/to/PRIVACY.md --check
+    python3 scripts/render_events.py --source /path/to/PRIVACY.md --reviewed
 
---check rewrites nothing and exits 1 if a page is out of date.
+--check rewrites nothing and exits 1 if a table is out of date or the other text
+of PRIVACY.md has changed since it was last compared.
 """
 import argparse
+import hashlib
 import html
 import re
 import sys
@@ -22,6 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGES = [ROOT / "en" / "privacy" / "index.html", ROOT / "de" / "datenschutz" / "index.html"]
 SECTION = "## Every event the app can send"
 START, END = "<!-- events:start -->", "<!-- events:end -->"
+FINGERPRINT = ROOT / "scripts" / "privacy_source.sha256"
 EXPECTED_EVENTS = 33
 
 
@@ -37,6 +46,17 @@ def section_lines(text):
             end = i
             break
     return lines[begin + 1:end]
+
+
+def prose_fingerprint(text):
+    """Hash PRIVACY.md without the event table rows, which are compared as generated HTML."""
+    kept, in_events = [], False
+    for line in text.splitlines():
+        if line.startswith("## "):
+            in_events = line.strip() == SECTION
+        if not (in_events and line.startswith("|")):
+            kept.append(line)
+    return hashlib.sha256("\n".join(kept).encode("utf-8")).hexdigest()
 
 
 def split_row(line):
@@ -107,10 +127,15 @@ def splice(page_text, block):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--source", required=True, help="path to the app's PRIVACY.md")
-    ap.add_argument("--check", action="store_true", help="do not write; exit 1 if a page is out of date")
+    mode = ap.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true",
+                      help="do not write; exit 1 if a page is out of date")
+    mode.add_argument("--reviewed", action="store_true",
+                      help="record that both pages were compared with this PRIVACY.md")
     args = ap.parse_args()
 
-    groups = parse(section_lines(Path(args.source).read_text(encoding="utf-8")))
+    source = Path(args.source).read_text(encoding="utf-8")
+    groups = parse(section_lines(source))
     total = sum(len(g["rows"]) for g in groups)
     print("%d groups, %d event rows" % (len(groups), total))
     if total != EXPECTED_EVENTS:
@@ -130,6 +155,15 @@ def main():
                 print("updated " + str(page.relative_to(ROOT)))
         else:
             print("unchanged " + str(page.relative_to(ROOT)))
+    fingerprint = prose_fingerprint(source)
+    recorded = FINGERPRINT.read_text(encoding="utf-8").strip() if FINGERPRINT.exists() else ""
+    if args.reviewed:
+        FINGERPRINT.write_text(fingerprint + "\n", encoding="utf-8")
+        print("recorded " + str(FINGERPRINT.relative_to(ROOT)))
+    elif fingerprint != recorded:
+        print("PRIVACY.md changed outside the event tables. Compare both privacy pages with it "
+              "by hand, then run again with --reviewed.", file=sys.stderr)
+        stale = stale or args.check
     sys.exit(1 if stale else 0)
 
 

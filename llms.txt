@@ -12,7 +12,7 @@ What you can do with a file:
 - Change the sport or the device information, and strip fields you do not want to share.
 - Save the edited file to Files or share it through the share sheet.
 
-Files are edited on the device. Analytics and crash reports in the app are off until the user turns them on, and they never contain the GPS track, sensor readings, file names or activity times. When a file with GPS is open, one rounded coordinate goes to Apple to name the town.
+Files are edited on the device. Analytics and crash reports in the app are off until the user turns them on, and they never contain the GPS track, sensor readings, file names or activity times. When a file with GPS is open, one rounded coordinate goes to Apple to name the town, unless that is switched off in Settings, and the route map loads from Apple Maps.
 
 ## Guides
 

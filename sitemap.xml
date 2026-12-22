@@ -108,4 +108,16 @@
 <xhtml:link rel="alternate" hreflang="de" href="https://fitfitr.app/de/impressum/"/>
 <xhtml:link rel="alternate" hreflang="x-default" href="https://fitfitr.app/en/legal-notice/"/>
 </url>
+<url>
+<loc>https://fitfitr.app/en/press/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://fitfitr.app/en/press/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://fitfitr.app/de/presse/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://fitfitr.app/en/press/"/>
+</url>
+<url>
+<loc>https://fitfitr.app/de/presse/</loc>
+<xhtml:link rel="alternate" hreflang="en" href="https://fitfitr.app/en/press/"/>
+<xhtml:link rel="alternate" hreflang="de" href="https://fitfitr.app/de/presse/"/>
+<xhtml:link rel="alternate" hreflang="x-default" href="https://fitfitr.app/en/press/"/>
+</url>
 </urlset>

@@ -38,14 +38,14 @@
 <main id="main" class="page">
 <div class="page-head">
 <h1>Datenschutzerklärung</h1>
-<p class="lead">Gilt für die FitFitr-App für iPhone und iPad und für diese Website. Stand: 21. Dezember 2026.</p>
+<p class="lead">Gilt für die FitFitr-App für iPhone und iPad und für diese Website. Stand: 22. Dezember 2026.</p>
 </div>
 
 <div class="card">
 <h2>Kurzfassung</h2>
 <ul>
 <li>Deine <span class="nb"><code class="ext">.fit</code>-Dateien</span> werden auf deinem Gerät geöffnet und bearbeitet. FitFitr braucht kein Konto und hat keinen eigenen Server.</li>
-<li>Deine Datei verlässt dein Gerät nur, wenn du sie teilst oder zu Strava hochlädst. Öffnest du eine Datei mit GPS, sendet FitFitr eine gerundete Koordinate an Apple, um den Ort zu benennen, und die Routenkarte wird von Apple Karten geladen.</li>
+<li>Deine Datei verlässt dein Gerät nur, wenn du sie teilst oder zu Strava hochlädst. Öffnest du eine Datei mit GPS, sendet FitFitr eine gerundete Koordinate an Apple, um den Ort zu benennen, sofern du das nicht ausschaltest, und die Routenkarte wird von Apple Karten geladen.</li>
 <li>Analyse und Absturzberichte sind aus, bis du sie einschaltest. Sie enthalten nie deinen GPS-Track, deine Sensorwerte, Dateinamen oder Aktivitätszeiten.</li>
 <li>Du kannst sie jederzeit wieder ausschalten.</li>
 </ul>
@@ -80,14 +80,16 @@
 <section id="geraet">
 <h2>Was auf deinem Gerät bleibt</h2>
 <p>FitFitr liest eine <span class="nb"><code class="ext">.fit</code>-Datei</span>, zeigt dir die Änderung und schreibt das Ergebnis dorthin, wo du es haben willst. Das alles passiert auf deinem iPhone oder iPad. Es gibt kein Konto und keinen eigenen Server von FitFitr, an den deine Datei gehen könnte.</p>
-<p>Deine Datei geht nur dorthin, wohin du sie schickst. Außerdem können drei Dinge dein Gerät verlassen, die unten beschrieben sind: Analyse und Absturzberichte, wenn du zustimmst, eine gerundete Koordinate für den Ortsnamen und Kartenanfragen für die Routenkarte.</p>
+<p>Deine Datei geht nur dorthin, wohin du sie schickst. Außerdem können drei Dinge dein Gerät verlassen, die unten beschrieben sind: Analyse und Absturzberichte, wenn du zustimmst, eine gerundete Koordinate für den Ortsnamen, die du abschalten kannst, und Kartenanfragen für die Routenkarte.</p>
 </section>
 
 <section id="analyse" class="stack-lg">
 <h2>Analyse und Absturzberichte</h2>
-<p>Beides ist nach der Installation aus und bleibt aus, bis du es einschaltest. Beim ersten Start gibt es keine Einwilligungsabfrage, und die Software für Analyse und Absturzberichte startet erst, wenn du zustimmst.</p>
+<p>Beides ist nach der Installation aus und bleibt aus, bis du es einschaltest. Beim ersten Start gibt es keine Einwilligungsabfrage, und die Software für Analyse und Absturzberichte sendet keine Ereignisse und keine Berichte, bevor du zustimmst.</p>
 <p>Mit deiner Einwilligung sendet FitFitr Ereignisse an Google Analytics für Firebase und Absturzberichte an Firebase Crashlytics, beides von Google betrieben. Jeder Wert ist ein Name aus einer festen Liste, ein Ja oder Nein oder eine Größenklasse wie klein oder groß. Genaue Zahlen werden nie gesendet.</p>
 <p>Die Daten tragen keinen Namen, anonym sind sie aber nicht. Jedes Ereignis enthält eine zufällige Kennung, die Firebase dieser Installation gibt, sodass sich Ereignisse einer Installation miteinander verknüpfen lassen. Absturzberichte enthalten eigene zufällige Installationskennungen. Keine dieser Kennungen enthält deinen Namen oder eine Werbe-Kennung. Google Analytics ermittelt aus der IP-Adresse der Verbindung das Land und speichert die Adresse nicht.</p>
+<p>Zu den Absturzberichten gehören auch Fehlerberichte. Ein Fehlerbericht entsteht, wenn das Öffnen, Speichern, Exportieren oder Kombinieren einer Datei scheitert. Er nennt diesen Schritt und die Art des Fehlers aus einer festen Liste, nie den Text der Fehlermeldung. Alles, was diese Erklärung über Absturzberichte sagt, gilt auch für Fehlerberichte.</p>
+<p><strong>Angaben zu deiner Datei.</strong> Gelingt das Öffnen oder Speichern einer Datei, sagt das Ereignis auch, was für eine Datei es war: Sportart, Hersteller, ob sie GPS-, Herzfrequenz-, Leistungs-, Geschwindigkeits- oder Trittfrequenzdaten enthält und wie viele Trackpunkte, Runden und Sessions sie hat, jeweils als Größenklasse, nie als Zahl. In der Ereignisliste unten heißt das „the file's shape“. Absturz- und Fehlerberichte können die Datei, die gerade geöffnet ist oder zuletzt geöffnet war, auf dieselbe Weise beschreiben.</p>
 <div class="panel">
 <h3>Nie erhoben</h3>
 <ul>
@@ -101,12 +103,19 @@
 </ul>
 </div>
 <p>Firebase protokolliert außerdem einige eigene Ereignisse: den ersten Start, eine neue Sitzung, die Zeit in der App sowie App- und iOS-Updates. Sie enthalten die App- und iOS-Version sowie Gerätemodell, Sprache und Land, aber nichts aus einer Datei.</p>
-<p>Ein Absturzbericht enthält die Abfolge der Ereignisnamen unmittelbar vor dem Absturz, damit sich das Problem nachstellen lässt. Diese Abfolge enthält dieselben Werte aus festen Listen, sonst nichts.</p>
+<p>Ein Absturz- oder Fehlerbericht enthält die Abfolge der Ereignisnamen unmittelbar davor, damit sich das Problem nachstellen lässt. Diese Abfolge enthält dieselben Werte aus festen Listen, sonst nichts.</p>
 <p><strong>Speicherdauer:</strong> Google Analytics bewahrt Ereignisdaten, die an die Kennung gebunden sind, 14 Monate auf. Danach bleiben nur zusammengefasste Werte in den Standardberichten. Crashlytics bewahrt Absturzberichte und ihre Kennungen 90 Tage auf, dann beginnt Google mit dem Löschen.</p>
 <p><strong>Rechtsgrundlage und Übermittlung.</strong> Analyse und Absturzberichte laufen nur mit deiner Einwilligung (Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG). Du kannst sie jederzeit in den Einstellungen der App widerrufen. Die Verarbeitung bis zum Widerruf bleibt rechtmäßig. Google Ireland Limited verarbeitet die Daten in unserem Auftrag. Google kann sie in die USA übermitteln. Google LLC ist nach dem EU-US Data Privacy Framework zertifiziert, die Übermittlung stützt sich daher auf den Angemessenheitsbeschluss der EU (Art. 45 DSGVO). Hilfsweise gelten die Standardvertragsklauseln in Googles Datenverarbeitungsbedingungen (Art. 46 DSGVO).</p>
 <details class="events">
 <summary>Alle 33 Ereignisse, die die App senden kann</summary>
-<p class="events-intro">Die vollständige Liste der Ereignisse, ihrer Parameter und der Größenklassen, so wie sie im Quelltext der App stehen. Sie wird aus demselben Dokument erzeugt, gegen das der Code der App geprüft wird.</p>
+<p class="events-intro">Die vollständige Liste der Ereignisse, ihrer Parameter und der Größenklassen, so wie sie im Quelltext der App stehen. Die Tabellen werden aus demselben Dokument erzeugt, gegen das der Code der App geprüft wird.</p>
+<ul>
+<li><strong>Anzahlen:</strong> <code>zero</code>, <code>tiny</code> (1 bis 100), <code>small</code> (101 bis 1.000), <code>medium</code> (1.001 bis 5.000), <code>large</code> (5.001 bis 20.000), <code>huge</code> (ab 20.001).</li>
+<li><strong>Dauer beim Öffnen:</strong> <code>instant</code> (unter 0,1&nbsp;s), <code>fast</code> (unter 0,5&nbsp;s), <code>moderate</code> (unter 2&nbsp;s), <code>slow</code> (unter 10&nbsp;s), <code>very_slow</code> (ab 10&nbsp;s).</li>
+<li><strong>Anteil einer Datei:</strong> <code>zero</code> (unter 1&nbsp;%), <code>tiny</code> (unter 5&nbsp;%), <code>small</code> (unter 25&nbsp;%), <code>half</code> (unter 60&nbsp;%), <code>most</code> (unter 99&nbsp;%), <code>entire</code>.</li>
+<li><strong>Größe einer Anpassung:</strong> <code>negligible</code> (unter 1), <code>slight</code> (unter 5), <code>moderate</code> (unter 20), <code>large</code> (unter 50), <code>extreme</code> (ab 50).</li>
+<li><strong>Entfernte Felder:</strong> <code>one</code>, <code>few</code> (2 bis 4), <code>most</code> (ab 5), <code>all</code> (jedes Feld, das die App entfernen kann).</li>
+</ul>
 <div class="events-tables" lang="en">
 <!-- events:start -->
 <h3>Opening a file</h3>
@@ -229,22 +238,23 @@
 
 <section id="orte">
 <h2>Ortsnamen und Routenkarte</h2>
-<p>Um eine Fahrt mit dem Ort zu betiteln, an dem sie begann, fragt FitFitr einmal bei Apple Karten nach der ersten Position der Datei. Die Koordinate wird auf etwa 110 Meter gerundet an Apple gesendet, sonst nichts: nicht der übrige Track, nicht die Datei, nicht ihr Name. An Google oder andere geht sie nicht.</p>
-<p>Das geschieht automatisch, nur bei einer Datei mit GPS-Daten, solange sie in der Detailansicht geöffnet ist. Der Ortsname bleibt nur im Arbeitsspeicher und wird nie in deine Datei geschrieben. Die Analyse erhält ihn nicht.</p>
-<p><strong>Die Routenkarte.</strong> Die Route wird auf deinem Gerät gezeichnet, auf einer Karte von Apple Karten. Apple erhält den Kartenausschnitt auf dem Bildschirm und deine IP-Adresse, aber nicht den Track oder die Datei.</p>
-<p><strong>Rechtsgrundlage und deine Wahl.</strong> Grundlage ist unser Interesse, einer Datei einen lesbaren Titel zu geben und ihre Route auf einer Karte zu zeigen (Art. 6 Abs. 1 lit. f DSGVO). Die erste Position kann nah an deinem Zuhause liegen, daher kannst du widersprechen (siehe <a href="#rechte">deine Rechte</a>). Einen Schalter dafür hat die App noch nicht. Bis dahin öffne Dateien, während dein Gerät offline ist: Dann erreicht keine Anfrage Apple, der Titel bleibt ohne Ort, und die Karte bleibt womöglich leer. Apple Distribution International Limited bearbeitet diese Anfragen nach <a href="https://www.apple.com/legal/privacy/de-ww/">ihrer Datenschutzrichtlinie</a>. Laut Apple sind Übermittlungen aus dem EWR durch Standardvertragsklauseln abgesichert.</p>
+<p>Um eine Fahrt mit dem Ort zu betiteln, an dem sie begann, fragt FitFitr bei Apple Karten nach der ersten Position der Datei. Die Koordinate wird auf etwa 110 Meter gerundet an Apple gesendet. Mehr gibt FitFitr der Anfrage nicht mit: nicht den übrigen Track, nicht die Datei, nicht ihren Namen. Apple erhält dabei auch deine IP-Adresse. Ändert eine Bearbeitung den Startpunkt der Datei, wird auch die neue erste Position gesendet. An Google oder andere geht die Koordinate nicht.</p>
+<p>Das geschieht automatisch, nur bei einer Datei mit GPS-Daten, solange sie in der Detailansicht geöffnet ist und <strong>Ortsnamen in Titeln</strong> eingeschaltet ist. Für die mitgelieferten Demo-Fahrten wird nie nachgefragt. Der Ortsname bleibt im Arbeitsspeicher, solange die App läuft oder bis du die Option ausschaltest. Nach einem Neustart oder einem fehlgeschlagenen Versuch fragt FitFitr erneut. Der Name wird nie in deine Datei geschrieben, und die Analyse erhält ihn nicht.</p>
+<p><strong>Die Routenkarte.</strong> Die Route wird auf deinem Gerät gezeichnet, auf einer Karte von Apple Karten. Apple erhält den Kartenausschnitt auf dem Bildschirm und deine IP-Adresse, aber nicht den Track oder die Datei. Das gilt auch für die Demo-Fahrten, und die Option ändert daran nichts.</p>
+<p><strong>Rechtsgrundlage und deine Wahl.</strong> Grundlage ist unser Interesse, einer Datei einen lesbaren Titel zu geben und ihre Route auf einer Karte zu zeigen (Art. 6 Abs. 1 lit. f DSGVO). Die erste Position kann nah an deinem Zuhause liegen, daher kannst du widersprechen (siehe <a href="#rechte">deine Rechte</a>). Um die Abfrage abzuschalten, schalte in den Einstellungen der App unter „Datenschutz“ die Option <strong>Ortsnamen in Titeln</strong> aus. Sie ist standardmäßig eingeschaltet. Ist sie aus, wird für den Titel keine Koordinate gesendet, und der Titel bleibt ohne Ort. Die Routenkarte lädt weiterhin von Apple Karten. Willst du auch das verhindern, öffne Dateien, während dein Gerät offline ist: Dann erreicht keine Anfrage Apple, und die Karte bleibt womöglich leer. Apple Distribution International Limited bearbeitet diese Anfragen nach <a href="https://www.apple.com/legal/privacy/de-ww/">ihrer Datenschutzrichtlinie</a>. Laut Apple sind Übermittlungen aus dem EWR durch Standardvertragsklauseln abgesichert.</p>
 </section>
 
 <section id="strava">
 <h2>Strava</h2>
-<p>Zu Strava wird nichts gesendet, bevor du dich dort angemeldet und auf Zu Strava hochladen getippt hast.</p>
+<p>Zu Strava wird nichts gesendet, bevor du dich dort angemeldet und auf „Auf Strava hochladen“ getippt hast.</p>
 <ul class="spaced">
 <li><strong>Was Strava erhält.</strong> Die <span class="nb"><code class="ext">.fit</code>-Datei</span>, wie sie beim Tippen auf Hochladen vorliegt, mit allem, was sie enthält: Zeit, GPS-Track, Herzfrequenz, Leistung, Trittfrequenz und Athletendaten, die ein Gerät hineingeschrieben hat. Was du vorher entfernt hast, ist nicht darin. Dazu kommen der Dateiname und ein von dir eingegebener Aktivitätsname oder eine Beschreibung.</li>
 <li><strong>Wer es verarbeitet.</strong> Strava, nach <a href="https://www.strava.com/legal/privacy">der eigenen Datenschutzerklärung</a>. Im EWR ist das Strava Ireland Limited. Strava und FitFitr sind jeweils eigenständig verantwortlich für das, was sie erhalten. Strava kann außerdem Daten über die Nutzung der Schnittstelle durch die App erheben und für eigene Geschäftszwecke verwenden. Laut Strava werden die Daten in den USA gespeichert und durch Standardvertragsklauseln abgesichert.</li>
-<li><strong>Rechtsgrundlage.</strong> FitFitr sendet die Datei, weil du es verlangst (Art. 6 Abs. 1 lit. b DSGVO). Eine Datei kann Gesundheitsdaten wie die Herzfrequenz enthalten. Mit dem Tippen auf Zu Strava hochladen entscheidest du ausdrücklich, sie zu senden (Art. 9 Abs. 2 lit. a DSGVO).</li>
+<li><strong>Rechtsgrundlage.</strong> FitFitr sendet die Datei, weil du es verlangst (Art. 6 Abs. 1 lit. b DSGVO). Eine Datei kann Gesundheitsdaten wie die Herzfrequenz enthalten. Mit dem Tippen auf „Auf Strava hochladen“ entscheidest du ausdrücklich, sie zu senden (Art. 9 Abs. 2 lit. a DSGVO).</li>
 <li><strong>Anmeldung.</strong> Auf der Seite von Strava. FitFitr sieht dein Passwort nie und fragt nur eine Berechtigung an: Aktivitäten für dich hochzuladen.</li>
+<li><strong>Was zurückkommt.</strong> Der Fortschritt dieses Uploads und, wenn er gelingt, die Nummer der neuen Aktivität für den Link „View on Strava“. Gibt es die Aktivität in deinem Konto schon, nennt Strava sie in der Antwort, und FitFitr zeigt diesen Namen. Beides wird nicht dauerhaft gespeichert. Die Antwort von Strava auf eine Anmeldung enthält auch eine Zusammenfassung deines Strava-Profils, die FitFitr verwirft. Mit deiner Einwilligung erfährt die Analyse nur, ob ein Upload gelungen ist, und wenn nicht, welche Art von Fehler es war.</li>
 <li><strong>Was auf dem Gerät bleibt.</strong> Das Anmelde-Token von Strava, im iOS-Schlüsselbund, nur auf diesem Gerät.</li>
-<li><strong>Trennen.</strong> Widerruft den Zugriff der App bei Strava und löscht das Token. Die hochgeladene Datei bleibt bei Strava, bis du sie dort löschst.</li>
+<li><strong>Trennen.</strong> Widerruft den Zugriff der App bei Strava und löscht das Token. Ist Strava nicht erreichbar, wird das Token trotzdem gelöscht, der Zugriff ist dann aber noch nicht widerrufen, und du kannst FitFitr unter strava.com/settings/apps entfernen. Die hochgeladene Datei bleibt bei Strava, bis du sie dort löschst.</li>
 </ul>
 </section>
 
@@ -255,7 +265,7 @@
 <li><strong>Produktinteraktion.</strong> Die oben beschriebenen Ereignisse und die wenigen, die Firebase selbst protokolliert. Für die Analyse.</li>
 <li><strong>Leistungsdaten.</strong> Wie lange das Öffnen einer Datei gedauert hat, als Größenklasse wie schnell oder langsam. Startzeit, Hänger und Energieverbrauch werden nicht erhoben. Für die Analyse.</li>
 <li><strong>Geräte-ID.</strong> Die zufällige Kennung, die Firebase jeder Installation gibt und mit jedem Ereignis sendet. Sie ist nicht mit deinem Namen oder einem Konto verknüpft, und beim Ausschalten der Analyse wird sie zurückgesetzt. Für die Analyse.</li>
-<li><strong>Absturzdaten.</strong> Absturzberichte und die Ereignisnamen unmittelbar davor. Damit die App funktioniert.</li>
+<li><strong>Absturzdaten.</strong> Absturz- und Fehlerberichte und die Ereignisnamen unmittelbar davor. Damit die App funktioniert.</li>
 <li><strong>Sonstige Diagnosedaten.</strong> Die Geräte- und iOS-Angaben, die ein Absturzbericht enthält. Damit die App funktioniert.</li>
 </ul>
 <p>Strava und Apple Karten stehen nicht im Label. Deine Datei geht von deinem Gerät an dein eigenes Strava-Konto, und FitFitr kann sie nicht lesen. Ortssuche und Routenkarte gehen an Apple, nie an FitFitr. Herzfrequenz, Leistung, GPS und Athletendaten werden auf deinem Gerät angezeigt und nie erhoben.</p>
@@ -264,8 +274,8 @@
 <section id="empfaenger" class="stack-lg">
 <h2>Wer was erhält</h2>
 <ul class="recipient-cards">
-<li><strong>Google (Firebase)</strong><span>Nur nach deiner Zustimmung: Ereignisse aus festen Listen, Absturzberichte, zufällige Installationskennungen</span></li>
-<li><strong>Apple (Karten)</strong><span>Automatisch, wenn eine Datei mit GPS geöffnet ist: eine auf etwa 110 m gerundete Koordinate und Kartenanfragen für den Bereich auf dem Bildschirm</span></li>
+<li><strong>Google (Firebase)</strong><span>Nur nach deiner Zustimmung: Ereignisse aus festen Listen mit Angaben zur Art der Datei, Absturz- und Fehlerberichte, zufällige Installationskennungen</span></li>
+<li><strong>Apple (Karten)</strong><span>Automatisch, wenn eine Datei mit GPS geöffnet ist: eine auf etwa 110 m gerundete Koordinate, solange „Ortsnamen in Titeln“ eingeschaltet ist, Kartenanfragen für den Bereich auf dem Bildschirm und deine IP-Adresse</span></li>
 <li><strong>Strava</strong><span>Nur wenn du auf Hochladen tippst: die <span class="nb"><code class="ext">.fit</code>-Datei</span> und der Text, den du eingegeben hast</span></li>
 <li><strong>GitHub (Hosting)</strong><span>Wenn du eine Seite dieser Website öffnest: IP-Adresse und technische Browserdaten</span></li>
 <li><strong>Apple (iCloud Mail)</strong><span>Wenn du uns schreibst: deine Adresse, deine Nachricht und alle Anhänge</span></li>
@@ -292,8 +302,8 @@
 
 <section id="rechte">
 <h2>Deine Entscheidungen und Rechte</h2>
-<p>Analyse und Absturzberichte kannst du in den Einstellungen der App jederzeit ausschalten. Damit widerrufst du deine Einwilligung: Die Erhebung endet, was auf deinem Gerät noch auf das Senden wartete, wird gelöscht, und die Installationskennung wird zurückgesetzt. Die Verarbeitung bis dahin bleibt rechtmäßig.</p>
-<p><strong>Dein Widerspruchsrecht.</strong> Wo wir uns auf unser eigenes Interesse stützen (Art. 6 Abs. 1 lit. f DSGVO), kannst du jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO). Das betrifft die Ortssuche, die Routenkarte, das Hosting dieser Website und den Umgang mit deinen Mails. Schreib an <a href="mailto:privacy@fitfitr.app">privacy@fitfitr.app</a>.</p>
+<p>Analyse und Absturzberichte kannst du in den Einstellungen der App jederzeit ausschalten. Damit widerrufst du deine Einwilligung: Die Erhebung endet, was auf deinem Gerät noch auf das Senden wartete, wird gelöscht, und die Installationskennung wird zurückgesetzt. Die Verarbeitung bis dahin bleibt rechtmäßig. Dort kannst du auch <strong>Ortsnamen in Titeln</strong> ausschalten.</p>
+<p><strong>Dein Widerspruchsrecht.</strong> Wo wir uns auf unser eigenes Interesse stützen (Art. 6 Abs. 1 lit. f DSGVO), kannst du jederzeit aus Gründen widersprechen, die sich aus deiner besonderen Situation ergeben (Art. 21 DSGVO). Das betrifft die Ortssuche, die Routenkarte, das Hosting dieser Website und den Umgang mit deinen Mails. Schreib an <a href="mailto:privacy@fitfitr.app">privacy@fitfitr.app</a>. Um die Ortssuche selbst zu beenden, schalte in den Einstellungen der App unter „Datenschutz“ die Option <strong>Ortsnamen in Titeln</strong> aus. Eine E-Mail kann das nicht, weil die Anfrage von deinem Gerät direkt an Apple geht.</p>
 <p><strong>Deine weiteren Rechte.</strong> Nach der DSGVO hast du außerdem das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit. Schreib an <a href="mailto:privacy@fitfitr.app">privacy@fitfitr.app</a>. FitFitr braucht kein Konto, und Analyse-Ereignisse tragen nur eine zufällige Kennung, daher können wir Daten meist nicht über deine Person finden.</p>
 <p><strong>Deine Daten löschen.</strong> Löschst du die App, verschwinden die Dateien, die sie auf deinem Gerät hält. Trenne vorher Strava, damit auch das Anmelde-Token gelöscht wird. Beim Ausschalten der Analyse wird die Kennung zurückgesetzt, spätere Ereignisse lassen sich also nicht mit früheren verknüpfen, und Google löscht die früheren Daten nach den oben genannten Fristen. Eine hochgeladene Aktivität löschst du bei Strava. Damit wir deine Mails löschen, schreib an <a href="mailto:privacy@fitfitr.app">privacy@fitfitr.app</a>.</p>
 <p><strong>Beschwerde.</strong> Du kannst dich bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere dort, wo du lebst oder arbeitest. Zuständig für FitFitr ist der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg (LfDI BW).</p>

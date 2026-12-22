@@ -74,6 +74,18 @@ The script rewrites the block between `<!-- events:start -->` and `<!-- events:e
 privacy pages and refuses to run unless it finds exactly 33 events. `--check` writes nothing and
 exits 1 when a page is out of date.
 
+**Only the tables are generated.** The rest of both pages is written by hand, so the script keeps a
+fingerprint of everything else in `PRIVACY.md` in `scripts/privacy_source.sha256`, and `--check` also
+exits 1 when that text has changed. Read the change, compare both privacy pages, both support pages
+and `llms.txt` with it, edit what is out of date, and then record the new fingerprint:
+
+```
+python3 scripts/render_events.py --source /path/to/PRIVACY.md --reviewed
+```
+
+Nothing runs this by itself. Run `--check` whenever `PRIVACY.md` changes and before each App Store
+submission.
+
 ## Voice
 
 The page talks about **editing and sharing**, in active, direct sentences. Use this for every new page

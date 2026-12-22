@@ -77,21 +77,6 @@ The script rewrites the block between `<!-- events:start -->` and `<!-- events:e
 privacy pages and refuses to run unless it finds exactly 33 events. `--check` writes nothing and
 exits 1 when a page is out of date.
 
-## Press kit
-
-`/en/press/` and `/de/presse/` offer the icon styles, screenshots and preview videos for download. The
-files are real bytes in this repository, **not Git LFS**: Pages does not serve LFS objects. Each
-refresh adds the whole set to the history again, so refresh only when the app looks different:
-
-```
-(in a checkout of the released app build)  bundle exec fastlane screenshots compose:false \
-    'devices:iPhone 17 Pro Max,iPad Pro 13-inch (M5)'
-python3 scripts/update_press_assets.py --app /path/to/FitFitr --raw /path/to/FitFitr/fastlane/screenshots-raw
-```
-
-The fact sheet states the price, the minimum system version and the supported devices. Change it when
-any of them changes, for example when a paid unlock ships.
-
 ## Voice
 
 The page talks about **editing and sharing**, in active, direct sentences. Use this for every new page
@@ -137,3 +122,18 @@ and the controls are hidden.
 The guide images use the localized FitFitr store captures for spikes, cut and
 merge, plus sport selection captures from the app. When refreshing them, use
 sample activities and check the framing in both languages.
+
+## Press kit
+
+`/en/press/` and `/de/presse/` offer the icon styles, screenshots and preview videos for download. The
+files are real bytes in this repository, **not Git LFS**: Pages does not serve LFS objects. Each
+refresh adds the whole set to the history again, so refresh only when the app looks different:
+
+```
+(in a checkout of the released app build)  bundle exec fastlane screenshots compose:false \
+    'devices:iPhone 17 Pro Max,iPad Pro 13-inch (M5)'
+python3 scripts/update_press_assets.py --app /path/to/FitFitr --raw /path/to/FitFitr/fastlane/screenshots-raw
+```
+
+The fact sheet states the price, the minimum system version and the supported devices. Change it when
+any of them changes, for example when a paid unlock ships.

@@ -31,7 +31,7 @@ PAGES = [ROOT / "en" / "privacy" / "index.html", ROOT / "de" / "datenschutz" / "
 SECTION = "## Every event the app can send"
 START, END = "<!-- events:start -->", "<!-- events:end -->"
 FINGERPRINT = ROOT / "scripts" / "privacy_source.sha256"
-EXPECTED_EVENTS = 33
+EXPECTED_EVENTS = 34
 
 
 def section_lines(text):

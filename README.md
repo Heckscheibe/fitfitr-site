@@ -71,7 +71,7 @@ python3 scripts/render_events.py --source /path/to/PRIVACY.md --check
 ```
 
 The script rewrites the block between `<!-- events:start -->` and `<!-- events:end -->` in both
-privacy pages and refuses to run unless it finds exactly 33 events. `--check` writes nothing and
+privacy pages and refuses to run unless it finds exactly 34 events. `--check` writes nothing and
 exits 1 when a page is out of date.
 
 **Only the tables are generated.** The rest of both pages is written by hand, so the script keeps a

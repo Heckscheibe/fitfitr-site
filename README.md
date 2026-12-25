@@ -13,6 +13,7 @@ English and German, plain HTML and one CSS file, no build step, no frameworks. N
 | Privacy policy | `/en/privacy/` | `/de/datenschutz/` |
 | Support | `/en/support/` | `/de/support/` |
 | Legal notice | `/en/legal-notice/` | `/de/impressum/` |
+| Press kit | `/en/press/` | `/de/presse/` |
 | Not found | `/404.html` | (bilingual) |
 | Guides | `/en/guides/` | `/de/anleitungen/` |
 
@@ -38,9 +39,12 @@ assets/theme.js             light/dark switch, loaded synchronously in <head>
 robots.txt, sitemap.xml, llms.txt   crawler rules, the page list with hreflang, and a plain summary for AI assistants
 assets/lang-redirect.js     language redirect of the start page, loaded only by index.html
 assets/icon.png             app icon, 512 px
+assets/press/               press kit downloads: icons, screenshots and preview videos
 scripts/check.py            link, anchor, hreflang and external-resource checks
 scripts/render_events.py    renders the event tables of the privacy policy
 scripts/set_policy_date.py  sets the date at the top of both privacy pages
+scripts/update_press_assets.py  rebuilds assets/press/ from the app repository
+scripts/test_update_press_assets.py  checks that a failed refresh keeps the old files
 CNAME, .nojekyll            custom domain, no Jekyll processing
 ```
 
@@ -52,12 +56,13 @@ everything is still readable.
 
 ```
 python3 scripts/check.py
+python3 scripts/test_update_press_assets.py
 ```
 
 Standard library only. It fails (exit code 1) on a broken internal link or `#anchor`, a missing or
 non-reciprocal `hreflang` partner, any `http://` URL, an off-site script, stylesheet, font, icon or
 image, an inline script, a page without `lang`, title, description, viewport or exactly one `h1`, and
-a wrong `CNAME`, and a start page that does not load `lang-redirect.js` before the stylesheet or lacks
+a wrong `CNAME`, a file under `assets/press/` that is not what its extension says, and a start page that does not load `lang-redirect.js` before the stylesheet or lacks
 its `<noscript>` meta refresh to `/en/`. It prints every remaining `[bracketed placeholder]` as a warning.
 
 ## Privacy policy event tables
@@ -119,3 +124,18 @@ and the controls are hidden.
 The guide images use the localized FitFitr store captures for spikes, cut and
 merge, plus sport selection captures from the app. When refreshing them, use
 sample activities and check the framing in both languages.
+
+## Press kit
+
+`/en/press/` and `/de/presse/` offer the icon styles, screenshots and preview videos for download. The
+files are real bytes in this repository, **not Git LFS**: Pages does not serve LFS objects. Each
+refresh adds the whole set to the history again, so refresh only when the app looks different:
+
+```
+(in a checkout of the released app build)  bundle exec fastlane screenshots compose:false \
+    'devices:iPhone 17 Pro Max,iPad Pro 13-inch (M5)'
+python3 scripts/update_press_assets.py --app /path/to/FitFitr --raw /path/to/FitFitr/fastlane/screenshots-raw
+```
+
+The fact sheet states the price, the minimum system version and the supported devices. Change it when
+any of them changes, for example when a paid unlock ships.

@@ -15,6 +15,7 @@ Fails (exit 1) on:
   - an App Store link without pt= and ct= campaign tokens
   - a missing robots.txt or llms.txt, or a sitemap that does not list every indexable page
   - JSON-LD that does not parse
+  - a press kit file whose bytes are not what its extension says (a Git LFS pointer, for example)
 Warns (does not fail) about every remaining [bracketed placeholder].
 
 Usage: python3 scripts/check.py
@@ -281,6 +282,19 @@ def main():
             errors.append(f"sitemap.xml: does not list {url}")
         for url in sorted(listed - indexable):
             errors.append(f"sitemap.xml: lists {url}, which is not an indexable page")
+
+    for f in sorted((ROOT / "assets" / "press").rglob("*")):
+        if not f.is_file():
+            continue
+        with f.open("rb") as handle:
+            head = handle.read(12)
+        matches = {
+            ".png": head.startswith(b"\x89PNG\r\n\x1a\n"),
+            ".webp": head[:4] == b"RIFF" and head[8:] == b"WEBP",
+            ".mp4": head[4:8] == b"ftyp",
+        }
+        if not matches.get(f.suffix, False):
+            errors.append(f"{rel(f)}: is not a PNG, WebP or MP4 file that matches its extension")
 
     cname = ROOT / "CNAME"
     if not cname.is_file() or cname.read_text() != DOMAIN:

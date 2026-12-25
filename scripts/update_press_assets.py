@@ -11,6 +11,9 @@ usage: python3 scripts/update_press_assets.py --app /path/to/FitFitr --raw /path
 Needs git-lfs, cwebp, optipng and Icon Composer from Xcode 27.3 or later: older versions draw the
 line ends of the icon square. Compare the Classic icon with the App Store after a refresh.
 
+The new set is built beside assets/press/ and replaces it only once it is complete, so a failed run
+leaves the old files as they were.
+
 Every refresh adds the whole set to the repository's history again, so refresh rarely.
 """
 import argparse
@@ -64,25 +67,25 @@ def icon_tool():
     return contents / "Applications" / "Icon Composer.app" / "Contents" / "Executables" / "ictool"
 
 
-def icons(app, ref):
+def icons(app, ref, press):
     tool = icon_tool()
     with tempfile.TemporaryDirectory() as temporary:
         archive = run("git", "-C", app, "archive", ref, "FitFitr/AppIcons", capture_output=True).stdout
         run("tar", "-x", "-C", temporary, input=archive)
         for name in ICONS:
-            png = PRESS / "icons" / f"fitfitr-icon-{name.lower()}.png"
+            png = press / "icons" / f"fitfitr-icon-{name.lower()}.png"
             png.parent.mkdir(parents=True, exist_ok=True)
             run(str(tool), str(Path(temporary) / "FitFitr" / "AppIcons" / f"{name}.icon"),
                 "--export-image", "--output-file", str(png), "--platform", "iOS",
                 "--rendition", "Default", "--width", "1024", "--height", "1024", "--scale", "1",
                 stdout=subprocess.DEVNULL)
             optimize(png)
-            webp(png, PRESS / "icons" / "thumbs" / f"{png.stem}.webp", 192)
+            webp(png, press / "icons" / "thumbs" / f"{png.stem}.webp", 192)
 
 
-def screenshots(app, ref, raw):
+def screenshots(app, ref, raw, press):
     for lang, locale in LOCALES.items():
-        folder = PRESS / lang
+        folder = press / lang
         for device, simulator in DEVICES.items():
             for screen in SCREENS:
                 source = raw / locale / f"{simulator}-{screen}.png"
@@ -106,6 +109,39 @@ def screenshots(app, ref, raw):
              folder / f"fitfitr-preview-{lang}.webp", 440)
 
 
+def expected_files():
+    """Every file of a complete set, relative to assets/press/."""
+    for name in ICONS:
+        yield Path("icons", f"fitfitr-icon-{name.lower()}.png")
+        yield Path("icons", "thumbs", f"fitfitr-icon-{name.lower()}.webp")
+    for lang in LOCALES:
+        for device in DEVICES:
+            for screen in SCREENS:
+                stem = f"fitfitr-{device}-{screen.lower()}-{lang}"
+                yield Path(lang, "screens", f"{stem}.png")
+                yield Path(lang, "thumbs", f"{stem}.webp")
+                yield Path(lang, "captioned", f"{stem}-captioned.png")
+        yield Path(lang, f"fitfitr-preview-{lang}.mp4")
+        yield Path(lang, f"fitfitr-preview-{lang}.webp")
+
+
+def replace(new, previous):
+    """Puts the set in new in place of assets/press/, which moves to previous."""
+    missing = [str(path) for path in expected_files()
+               if not (new / path).is_file() or (new / path).stat().st_size == 0]
+    if missing:
+        sys.exit(f"incomplete set, assets/press/ is unchanged. Missing or empty: {', '.join(missing)}")
+
+    if PRESS.exists():
+        PRESS.rename(previous)
+    try:
+        new.rename(PRESS)
+    except BaseException:
+        if previous.exists():
+            previous.rename(PRESS)
+        raise
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--app", required=True)
@@ -113,9 +149,12 @@ def main():
     parser.add_argument("--ref", default="origin/develop")
     args = parser.parse_args()
 
-    shutil.rmtree(PRESS, ignore_errors=True)
-    icons(args.app, args.ref)
-    screenshots(args.app, args.ref, args.raw)
+    PRESS.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=PRESS.parent, prefix=".press-") as temporary:
+        new = Path(temporary) / "new"
+        icons(args.app, args.ref, new)
+        screenshots(args.app, args.ref, args.raw, new)
+        replace(new, Path(temporary) / "previous")
 
     total = sum(f.stat().st_size for f in PRESS.rglob("*") if f.is_file())
     print(f"wrote {PRESS.relative_to(ROOT)}: {total / 1_000_000:.1f} MB")

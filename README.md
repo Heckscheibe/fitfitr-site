@@ -44,6 +44,7 @@ scripts/check.py            link, anchor, hreflang and external-resource checks
 scripts/render_events.py    renders the event tables of the privacy policy
 scripts/set_policy_date.py  sets the date at the top of both privacy pages
 scripts/update_press_assets.py  rebuilds assets/press/ from the app repository
+scripts/test_update_press_assets.py  checks that a failed refresh keeps the old files
 CNAME, .nojekyll            custom domain, no Jekyll processing
 ```
 
@@ -55,6 +56,7 @@ everything is still readable.
 
 ```
 python3 scripts/check.py
+python3 scripts/test_update_press_assets.py
 ```
 
 Standard library only. It fails (exit code 1) on a broken internal link or `#anchor`, a missing or

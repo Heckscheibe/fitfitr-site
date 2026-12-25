@@ -1,0 +1,3 @@
+# Left behind only if update_press_assets.py is killed.
+assets/.press-*/
+__pycache__/
